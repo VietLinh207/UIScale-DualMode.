@@ -1,0 +1,8 @@
+Package: com.example.uiscale
+Name: UIScale Dual Mode
+Version: 2.0.0
+Architecture: iphoneos-arm
+Description: In-app UI scaling controls and experimental screen-metrics override.
+Maintainer: Local Build
+Author: Local Build
+Section: Tweaks
