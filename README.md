@@ -1,0 +1,2 @@
+# UIScale-DualMode.
+Nghịch
