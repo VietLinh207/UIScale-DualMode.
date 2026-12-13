@@ -1,0 +1,39 @@
+name: Build UIScale dylib
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          brew update
+          brew install ldid make
+
+      - name: Install Theos
+        run: |
+          git clone --recursive https://github.com/theos/theos.git "$HOME/theos"
+          echo "THEOS=$HOME/theos" >> "$GITHUB_ENV"
+
+      - name: Build
+        run: |
+          export THEOS="$HOME/theos"
+          make clean
+          make
+
+      - name: Collect dylib
+        run: |
+          mkdir -p output
+          find .theos -type f -name '*.dylib' -exec cp {} output/ \;
+          test -n "$(find output -name '*.dylib' -print -quit)"
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: UIScale-dylib
+          path: output/*.dylib
