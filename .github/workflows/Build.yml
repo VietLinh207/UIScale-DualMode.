@@ -20,7 +20,9 @@ jobs:
           echo "THEOS=$HOME/theos" >> "$GITHUB_ENV"
 
       - name: Install ldid
-        run: brew install ldid
+        run: |
+          brew unlink openssl@1.1
+          brew install ldid
 
       - name: Build
         run: |
