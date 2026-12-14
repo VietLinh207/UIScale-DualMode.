@@ -19,6 +19,11 @@ jobs:
           git clone --recursive https://github.com/theos/theos.git "$HOME/theos"
           echo "THEOS=$HOME/theos" >> "$GITHUB_ENV"
 
+      - name: Install ldid
+        run: |
+          brew unlink openssl@1.1
+          brew install ldid
+
       - name: Build
         run: |
           export THEOS="$HOME/theos"
@@ -28,7 +33,7 @@ jobs:
       - name: Collect dylib
         run: |
           mkdir -p output
-          find .theos -type f -name '*.dylib' -exec cp {} output/ \
+          find .theos -type f -name '*.dylib' -exec cp {} output/ \;
           test -n "$(find output -name '*.dylib' -print -quit)"
 
       - name: Upload artifact
